@@ -1,0 +1,416 @@
+/**
+ * Mahjong Assistant Overlay Styles
+ */
+
+/* Overlay container */
+#mahjong-assistant-overlay {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 380px;
+  max-height: 80vh;
+  background: rgba(25, 25, 35, 0.95);
+  border: 1px solid rgba(100, 150, 200, 0.3);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  z-index: 999999;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #e8e8e8;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+
+/* Header */
+.ma-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #1a3a52 0%, #0d2233 100%);
+  border-bottom: 1px solid rgba(100, 150, 200, 0.2);
+  cursor: move;
+  user-select: none;
+}
+
+.ma-header h1 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.ma-header h1::before {
+  display: none;
+}
+
+.ma-header-buttons {
+  display: flex;
+  gap: 4px;
+}
+
+.ma-minimize-btn,
+.ma-close-btn {
+  background: none;
+  border: none;
+  color: #888;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: all 0.2s;
+  line-height: 1;
+}
+
+.ma-minimize-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #4ade80;
+}
+
+.ma-close-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ef4444;
+}
+
+/* Minimized state */
+#mahjong-assistant-overlay.ma-minimized .ma-content,
+#mahjong-assistant-overlay.ma-minimized .ma-footer {
+  display: none;
+}
+
+#mahjong-assistant-overlay.ma-minimized {
+  max-height: none;
+}
+
+#mahjong-assistant-overlay.ma-minimized .ma-header {
+  border-bottom: none;
+  border-radius: 12px;
+}
+
+/* Content area */
+.ma-content {
+  max-height: calc(80vh - 100px);
+  overflow-y: auto;
+  padding: 12px;
+}
+
+/* Current hand section */
+.ma-section {
+  margin-bottom: 16px;
+}
+
+.ma-section-title {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #8ab4d8;
+  margin-bottom: 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(138, 180, 216, 0.2);
+}
+
+/* Tile display */
+.ma-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.ma-tile {
+  min-width: 28px;
+  background: linear-gradient(180deg, #ffffff 0%, #f0f0e8 100%);
+  border: 1px solid #999;
+  border-radius: 5px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255,255,255,0.9);
+  padding: 3px 5px;
+  margin: 1px;
+}
+
+.ma-tile-small {
+  min-width: 24px !important;
+  padding: 2px 4px !important;
+  font-size: 12px !important;
+}
+
+.ma-tile.concealed {
+  background: linear-gradient(180deg, #2a5a3a 0%, #1a3a2a 100%);
+  border-color: #3a7a4a;
+}
+
+/* Wind/position indicator */
+.ma-wind-info {
+  display: flex;
+  gap: 16px;
+  font-size: 13px;
+  color: #aaa;
+  margin-bottom: 8px;
+}
+
+.ma-wind-info span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Recommendations */
+.ma-recommendations {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ma-recommendation {
+  background: rgba(40, 60, 80, 0.5);
+  border: 1px solid rgba(100, 150, 200, 0.2);
+  border-radius: 8px;
+  padding: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border-left: 4px solid #888;
+}
+
+.ma-recommendation:first-child {
+  background: rgba(50, 70, 90, 0.6);
+}
+
+.ma-recommendation:hover {
+  background: rgba(50, 80, 110, 0.6);
+  border-color: rgba(100, 150, 200, 0.4);
+  transform: translateX(2px);
+}
+
+.ma-recommendation.expanded {
+  background: rgba(50, 80, 110, 0.7);
+}
+
+.ma-rec-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.ma-rec-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: #fff;
+}
+
+.ma-rec-chinese {
+  font-size: 12px;
+  color: #8ab4d8;
+  margin-top: 2px;
+}
+
+.ma-rec-points {
+  font-size: 20px;
+  font-weight: 700;
+  color: #4ade80;
+  text-align: right;
+}
+
+/* Required tiles */
+.ma-required {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #aaa;
+}
+
+.ma-required-label {
+  color: #888;
+}
+
+.ma-required-tiles {
+  display: flex;
+  gap: 4px;
+}
+
+.ma-required-tile {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.ma-required-tile .count {
+  font-size: 10px;
+  color: #6a6;
+}
+
+/* Probability bar */
+.ma-probability {
+  margin-top: 8px;
+}
+
+.ma-prob-bar {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.ma-prob-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4a90d9, #6ab04c);
+  transition: width 0.3s;
+}
+
+.ma-prob-text {
+  font-size: 11px;
+  color: #888;
+  margin-top: 4px;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Expanded details */
+.ma-rec-details {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(100, 150, 200, 0.2);
+  display: none;
+}
+
+.ma-recommendation.expanded .ma-rec-details {
+  display: block;
+}
+
+.ma-pattern-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ma-pattern-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-size: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.ma-pattern-item:last-child {
+  border-bottom: none;
+}
+
+.ma-pattern-name {
+  color: #ccc;
+}
+
+.ma-pattern-points {
+  color: #ffcc00;
+}
+
+/* Footer */
+.ma-footer {
+  padding: 10px 16px;
+  background: rgba(0, 0, 0, 0.2);
+  border-top: 1px solid rgba(100, 150, 200, 0.2);
+  font-size: 11px;
+  color: #666;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Loading state */
+.ma-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  color: #888;
+}
+
+.ma-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid rgba(100, 150, 200, 0.2);
+  border-top-color: #4a90d9;
+  border-radius: 50%;
+  animation: ma-spin 0.8s linear infinite;
+  margin-bottom: 12px;
+}
+
+@keyframes ma-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Error state */
+.ma-error {
+  padding: 20px;
+  text-align: center;
+  color: #e57373;
+}
+
+.ma-error-icon {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+/* No recommendations */
+.ma-no-recs {
+  padding: 24px 20px;
+  text-align: center;
+  color: #aaa;
+  background: rgba(40, 60, 80, 0.3);
+  border-radius: 8px;
+  border: 1px dashed rgba(100, 150, 200, 0.3);
+}
+
+.ma-no-recs p {
+  margin: 0 0 8px 0;
+}
+
+.ma-no-recs-hint {
+  font-size: 12px;
+  color: #666;
+  margin-top: 8px !important;
+}
+
+/* Scrollbar styling */
+.ma-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ma-content::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.ma-content::-webkit-scrollbar-thumb {
+  background: rgba(100, 150, 200, 0.3);
+  border-radius: 3px;
+}
+
+.ma-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 150, 200, 0.5);
+}
+
+/* Animation */
+@keyframes ma-slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+#mahjong-assistant-overlay {
+  animation: ma-slideIn 0.3s ease-out;
+}

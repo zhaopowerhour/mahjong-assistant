@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mahjong Assistant</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 320px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #1a2a3a 0%, #0d1a26 100%);
+      color: #e8e8e8;
+    }
+
+    .popup-container {
+      padding: 16px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(100, 150, 200, 0.2);
+      margin-bottom: 16px;
+    }
+
+    .header-icon {
+      font-size: 32px;
+    }
+
+    .header-text h1 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .header-text p {
+      font-size: 12px;
+      color: #888;
+    }
+
+    .status-section {
+      background: rgba(40, 60, 80, 0.4);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 16px;
+    }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .status-label {
+      font-size: 13px;
+      color: #aaa;
+    }
+
+    .status-value {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .status-value.active {
+      color: #6ab04c;
+    }
+
+    .status-value.inactive {
+      color: #e57373;
+    }
+
+    .settings-section {
+      margin-bottom: 16px;
+    }
+
+    .settings-title {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #8ab4d8;
+      margin-bottom: 12px;
+    }
+
+    .setting-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(100, 150, 200, 0.1);
+    }
+
+    .setting-item:last-child {
+      border-bottom: none;
+    }
+
+    .setting-label {
+      font-size: 13px;
+      color: #ccc;
+    }
+
+    .setting-value {
+      font-size: 12px;
+      color: #888;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    /* Toggle switch */
+    .toggle {
+      position: relative;
+      width: 44px;
+      height: 24px;
+    }
+
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(100, 100, 100, 0.5);
+      transition: 0.3s;
+      border-radius: 24px;
+    }
+
+    .toggle-slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background: white;
+      transition: 0.3s;
+      border-radius: 50%;
+    }
+
+    .toggle input:checked + .toggle-slider {
+      background: #4a90d9;
+    }
+
+    .toggle input:checked + .toggle-slider:before {
+      transform: translateX(20px);
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #4a90d9 0%, #357abd 100%);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #5aa0e9 0%, #458acd 100%);
+    }
+
+    .btn-primary:disabled {
+      background: #555;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: rgba(100, 150, 200, 0.2);
+      color: #8ab4d8;
+      border: 1px solid rgba(100, 150, 200, 0.3);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(100, 150, 200, 0.3);
+    }
+
+    .help-section {
+      background: rgba(100, 150, 200, 0.1);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 12px;
+      color: #888;
+    }
+
+    .help-section h3 {
+      font-size: 12px;
+      font-weight: 600;
+      color: #aaa;
+      margin-bottom: 8px;
+    }
+
+    .help-section ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .help-section li {
+      padding: 4px 0;
+      display: flex;
+      gap: 8px;
+    }
+
+    .help-section kbd {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-family: monospace;
+      font-size: 11px;
+    }
+
+    .footer {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(100, 150, 200, 0.2);
+      text-align: center;
+      font-size: 11px;
+      color: #666;
+    }
+
+    .footer a {
+      color: #4a90d9;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="popup-container">
+    <div class="header">
+      <span class="header-icon">🀄</span>
+      <div class="header-text">
+        <h1>Mahjong Assistant</h1>
+        <p>Strategic hand analysis for playmahjong.io</p>
+      </div>
+    </div>
+
+    <div class="status-section">
+      <div class="status-row">
+        <span class="status-label">Status</span>
+        <span class="status-value" id="status-text">Checking...</span>
+      </div>
+    </div>
+
+    <div class="action-buttons">
+      <button class="btn btn-primary" id="analyze-btn" disabled>
+        Analyze Hand
+      </button>
+      <button class="btn btn-secondary" id="goto-btn">
+        Open Game
+      </button>
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-title">Settings</div>
+      <div class="setting-item">
+        <span class="setting-label">Enable Assistant</span>
+        <label class="toggle">
+          <input type="checkbox" id="enable-toggle" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <div class="setting-item">
+        <span class="setting-label">Hotkey</span>
+        <span class="setting-value">Alt + M</span>
+      </div>
+      <div class="setting-item">
+        <span class="setting-label">Overlay Position</span>
+        <span class="setting-value">Top Right</span>
+      </div>
+    </div>
+
+    <div class="help-section">
+      <h3>Quick Guide</h3>
+      <ul>
+        <li><kbd>Alt+M</kbd> Toggle analysis overlay</li>
+        <li><kbd>ESC</kbd> Close overlay</li>
+        <li>Click recommendation to expand details</li>
+      </ul>
+    </div>
+
+    <div class="footer">
+      <a href="https://playmahjong.io/chinese-official-rules" target="_blank">Scoring Rules</a>
+      &nbsp;•&nbsp;
+      <span>v1.0.0</span>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

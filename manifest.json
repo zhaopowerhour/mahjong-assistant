@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "Mahjong Assistant",
+  "version": "1.0.0",
+  "description": "Analyzes your Mahjong hand on playmahjong.io and provides strategic recommendations for high-value scoring patterns.",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://playmahjong.io/*",
+    "https://*.playmahjong.io/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://playmahjong.io/*", "https://*.playmahjong.io/*"],
+      "js": ["content.js"],
+      "css": ["styles/overlay.css"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "Mahjong Assistant"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "analyze-hand": {
+      "suggested_key": {
+        "default": "Alt+M",
+        "mac": "Alt+M"
+      },
+      "description": "Analyze current Mahjong hand"
+    },
+    "discover-structure": {
+      "suggested_key": {
+        "default": "Alt+D",
+        "mac": "Alt+D"
+      },
+      "description": "Discover site structure (for development)"
+    }
+  }
+}
